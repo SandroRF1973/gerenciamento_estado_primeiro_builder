@@ -42,9 +42,10 @@ class _MyHomePageState extends State<MyHomePage> {
           children: [
             ObservableBuilder(
               observable: counterState,
-              builder: (context) {
-                return Text('Valor do estado do ChangeState: ${counterState.counter}');
+              builder: (context, child) {
+                return Column(children: [Text('Valor do estado do ChangeState: ${counterState.counter}'), child!]);
               },
+              child: const Text('Child widget'),
             ),
             ElevatedButton(
               onPressed: () {
