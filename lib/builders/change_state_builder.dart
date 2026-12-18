@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:gerenciamento_estado_primeiro_builder/contracts/observable.dart';
 
 class ChangeStateBuilder extends StatefulWidget {
-  const ChangeStateBuilder({super.key});
+  final Observable observable;
+  const ChangeStateBuilder({super.key, required this.observable});
 
   @override
   State<ChangeStateBuilder> createState() => _ChangeStateBuilderState();

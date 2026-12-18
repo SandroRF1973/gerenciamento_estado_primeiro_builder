@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:gerenciamento_estado_primeiro_builder/builders/change_state_builder.dart';
+import 'package:gerenciamento_estado_primeiro_builder/classes/counter_state.dart';
 
 void main() {
   runApp(const MyApp());
@@ -28,13 +30,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
+  final counterState = CounterState();
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +39,9 @@ class _MyHomePageState extends State<MyHomePage> {
       body: Center(
         child: Column(
           mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text('$_counter', style: Theme.of(context).textTheme.headlineMedium),
-          ],
+          children: [ChangeStateBuilder(observable: counterState)],
         ),
       ),
-      floatingActionButton: FloatingActionButton(onPressed: _incrementCounter, tooltip: 'Increment', child: const Icon(Icons.add)),
     );
   }
 }
