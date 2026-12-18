@@ -29,6 +29,6 @@ class _ObservableBuilderState extends State<ObservableBuilder> {
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return widget.builder(context);
   }
 }
