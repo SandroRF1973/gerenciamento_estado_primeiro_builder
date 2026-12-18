@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gerenciamento_estado_primeiro_builder/builders/change_state_builder.dart';
+import 'package:gerenciamento_estado_primeiro_builder/builders/observable_builder.dart';
 import 'package:gerenciamento_estado_primeiro_builder/classes/counter_state.dart';
 
 void main() {
@@ -39,7 +39,14 @@ class _MyHomePageState extends State<MyHomePage> {
       body: Center(
         child: Column(
           mainAxisAlignment: .center,
-          children: [ChangeStateBuilder(observable: counterState)],
+          children: [
+            ObservableBuilder(
+              observable: counterState,
+              builder: (context) {
+                return Text('Valor do estado do Observable: ${counterState.counter}');
+              },
+            ),
+          ],
         ),
       ),
     );
